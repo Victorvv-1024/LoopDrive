@@ -16,8 +16,8 @@ window.LOOPDRIVE_AUTHORS = {
   ],
   affiliations: [
     { name: "The Hong Kong Polytechnic University",  logo: "assets/affil/polyu.svg" },
-    { name: "Shanghai Jiao Tong University",         logo: "assets/affil/sjtu.png",   emblem: true },
-    { name: "Tongji University",                     logo: "assets/affil/tongji.svg", emblem: true },
+    { name: "Shanghai Jiao Tong University",         logo: "assets/affil/sjtu.png" },
+    { name: "Tongji University",                     logo: "assets/affil/tongji.png" },
     { name: "Communication University of China",     logo: "assets/affil/cuc.svg" },
     { name: "Beijing Institute of Technology",       logo: "assets/affil/bit.png" },
     { name: "Afari Intelligent Drive",               logo: "assets/affil/afari.png" },
