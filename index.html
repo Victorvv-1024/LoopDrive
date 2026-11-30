@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopDrive</title>
+<meta name="description" content="LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="topnav on-dark" id="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="bm" src="assets/logo/mark-nav.png" alt="" width="60" height="25">LoopDrive</a>
+    <ul>
+      <!--@public--><li><a class="navlink" href="#demo">Video</a></li><!--@end-->
+      <!--@public--><li><a class="navlink" href="#method">Method</a></li><!--@end-->
+      <li><a class="navlink" href="#results">Results</a></li>
+      <li><a class="navlink" href="#examples">Examples</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <h1>
+      <span class="wordmark-label">LoopDrive: </span>
+      <span class="ident" id="ident">
+        <img class="ident-still" src="assets/logo/still.png" alt="" width="1010" height="180">
+        <canvas class="ident-canvas" id="identCanvas" aria-hidden="true"></canvas>
+      </span>
+      <span class="hero-title">Compact <span class="nb">End-to-End</span> Autonomous Driving<br class="br-lg"> with Selectively <em>Looped</em> Transformers</span>
+    </h1>
+    <div class="lapboard" id="lapboard" title="Five red lights, then lights out: click or press Space as fast as you can">
+      <span class="lights" id="lbLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="lb-k">React</span><b id="lbReact">&ndash;</b>
+      <span class="lb-k">Lap</span><b id="lbLap">&ndash;</b>
+      <span class="lb-k">Best</span><b id="lbBest">&ndash;</b>
+      <button type="button" class="lb-go" id="lbGo">Race</button>
+      <span class="sr-only" aria-live="polite" id="lbLive"></span>
+    </div>
+    <p class="authors" id="authors">Anonymous authors</p>
+    <p class="affils" id="affils" hidden></p>
+    <p class="lead">By selectively looping the encoder and trajectory decoder, LoopDrive drives as well as DrivoR with half the parameters.</p>
+    <div class="btn-row">
+      <!--@supp
+      <a class="btn primary" href="#results">Results</a>
+      @supp-end-->
+      <!--@public-->
+      <a class="btn primary" href="#demo" id="watchBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>
+        Watch video
+      </a>
+      <!--@end-->
+      <a class="btn ghost" href="#examples">Driving examples</a>
+    </div>
+    <div class="btn-row links" id="releaseLinks"></div>
+  </div>
+
+  <div class="wrap">
+    <ul class="stats" aria-label="Key numbers">
+      <li><span class="st-k">Parameters</span><b>21<small>M</small></b><em>DrivoR 41M · <i>−48%</i></em></li>
+      <li><span class="st-k">GFLOPs / sample</span><b>292</b><em>DrivoR 350 · <i>−17%</i></em></li>
+      <li><span class="st-k">NAVSIM-v1 PDMS</span><b>93.8</b><em>DrivoR 93.7</em></li>
+      <li><span class="st-k">HUGSIM RC / HD</span><b>51.3<small>/</small>37.3</b><em>DrivoR 49.8 / 35.7</em></li>
+    </ul>
+  </div>
+  <div class="hero-lane" aria-hidden="true"></div>
+</header>
+
+<!--@public-->
+<div class="affil-strip" id="affilStrip" hidden>
+  <ul class="wrap affil-logos" id="affilLogos" aria-label="Institutions"></ul>
+</div>
+<!--@end-->
+
+<!--@public-->
+<section id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <p class="kicker">Video</p>
+    <h2 id="demo-h">LoopDrive in 89 seconds</h2>
+    <div class="demo">
+      <div class="demo-stage" id="demoStage">
+        <img src="media/posters/hero_poster.jpg" alt="Opening frame of the video: a small red race car on a figure-eight loop track" id="demoPoster" width="1600" height="900">
+        <button class="play-cover" id="demoPlay" type="button" aria-label="Play the video (89 seconds, with sound)">
+          <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span>
+          <span class="cover-label">1:29 · sound on</span>
+        </button>
+      </div>
+      <div class="demo-bar">
+        <button class="btn sm" type="button" data-jump="0">Intro</button>
+        <button class="btn sm" type="button" data-jump="9.9">Method</button>
+        <button class="btn sm" type="button" data-jump="45.9">Results</button>
+        <button class="btn sm" type="button" data-jump="52.3">Driving</button>
+        <span class="spacer"></span>
+        <button class="btn sm" type="button" id="ccBtn" aria-pressed="true">CC</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@end-->
+
+
+<!--@public-->
+<section id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <p class="kicker">How it drives</p>
+    <h2 id="method-h">Loop the encoder and the decoder. Keep the scorer.</h2>
+    <div class="method-grid">
+      <ol class="method-notes">
+        <li><b>Perception encoder</b>DrivoR’s twelve ViT blocks become five. The middle three are looped 2, 4 and 2 times, distilled from DINOv2 on ImageNet and adapted to driving with LoRA.</li>
+        <li><b>Trajectory decoder</b>DrivoR’s four blocks become one shared block, applied 8 times. Each pass reads the scene tokens and refines all 64 candidates.</li>
+        <li><b>Scorer</b>Stays untied, as in DrivoR: looping it brought no gain in our ablations.</li>
+      </ol>
+
+      <figure class="circuit" id="circuit" aria-label="The LoopDrive forward pass drawn as a road: looped blocks are roundabouts, lapped once per step">
+        <div class="cc-head">
+          <span class="cc-title">Forward pass</span>
+          <span class="cc-board" aria-hidden="true"><span id="ccWhere">encoder</span><b id="ccLap">&nbsp;</b></span>
+        </div>
+        <div class="lane" data-lane="enc">
+          <div class="lane-name"><b>Perception encoder</b><span>per camera</span></div>
+          <div class="road">
+            <span class="node" data-s="e1">f<sub>1</sub></span>
+            <span class="node rb" data-s="e2" data-k="2">f<sub>2</sub><em>×2</em></span>
+            <span class="node rb" data-s="e3" data-k="4">f<sub>3</sub><em>×4</em></span>
+            <span class="node rb" data-s="e4" data-k="2">f<sub>4</sub><em>×2</em></span>
+            <span class="node" data-s="e5">f<sub>5</sub></span>
+            <span class="node out" data-s="S">scene tokens</span>
+          </div>
+        </div>
+        <div class="lane" data-lane="dec">
+          <div class="lane-name"><b>Trajectory decoder</b><span>one shared block</span></div>
+          <div class="road">
+            <span class="node in" data-s="q">queries + ego</span>
+            <span class="node rb big" data-s="d" data-k="8">shared<em>×8</em></span>
+            <span class="node out" data-s="cand">64 candidates</span>
+          </div>
+        </div>
+        <div class="lane" data-lane="sc">
+          <div class="lane-name"><b>Scorer</b><span>untied, as in DrivoR</span></div>
+          <div class="road">
+            <span class="node" data-s="s1">b<sub>1</sub></span>
+            <span class="node" data-s="s2">b<sub>2</sub></span>
+            <span class="node" data-s="s3">b<sub>3</sub></span>
+            <span class="node" data-s="s4">b<sub>4</sub></span>
+            <span class="node out finish" data-s="pick">best trajectory</span>
+          </div>
+        </div>
+        <svg class="cc-car" id="ccCar" viewBox="0 0 34 18" aria-hidden="true">
+          <rect x="4" y="0.5" width="7" height="4" rx="1.4" fill="#12192a"/><rect x="4" y="13.5" width="7" height="4" rx="1.4" fill="#12192a"/>
+          <rect x="22" y="1" width="6" height="3.5" rx="1.3" fill="#12192a"/><rect x="22" y="13.5" width="6" height="3.5" rx="1.3" fill="#12192a"/>
+          <rect x="0.5" y="3" width="3" height="12" rx="1" fill="#f4f1ec"/>
+          <path d="M3 6.5 L12 4.5 L27 7 L33 8.2 L33 9.8 L27 11 L12 13.5 L3 11.5 Z" fill="#e0352b"/>
+          <path d="M14 7 L20 6.2 L23 9 L20 11.8 L14 11 Z" fill="#141c2e"/>
+          <rect x="30.5" y="6" width="2.5" height="6" rx="1" fill="#f4f1ec"/>
+        </svg>
+        <figcaption class="cc-foot">
+          <span><i class="key rb"></i>looped block: one lap per step, shared weights</span>
+          <span><i class="key"></i>untied block</span>
+          <span class="cc-note">Step counts as in the paper: encoder 1+2+4+2+1 = 10, decoder 8.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<!--@end-->
+
+<section id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <p class="kicker">Results</p>
+    <h2 id="results-h">Half DrivoR’s size, driving on par</h2>
+    <div class="legend-inline"><span><i style="background:var(--c-drivor)"></i>DrivoR</span><span><i style="background:var(--c-loop)"></i>LoopDrive</span></div>
+    <div id="suppResults"></div>
+  </div>
+</section>
+
+<section id="examples" aria-labelledby="examples-h">
+  <div class="wrap">
+    <p class="kicker">Driving examples</p>
+    <h2 id="examples-h">Same scenario, side by side</h2>
+    <p class="muted small">Same scenario, same timeline. Selected to show behaviour; overall performance is in the results above.</p>
+    <div class="tabs" role="tablist" aria-label="Benchmark" id="tabs"></div>
+    <div id="tabpanels"></div>
+
+    <div class="player" id="player" hidden aria-labelledby="playerTitle" tabindex="-1">
+      <div class="player-head">
+        <div>
+          <h3 id="playerTitle">—</h3>
+          <div class="small muted" id="playerMeta"></div>
+          <p class="player-look" id="playerLook"></p>
+        </div>
+        <div class="btn-row">
+          <div class="btn-row" id="modeRow" role="group" aria-label="Clip length"></div>
+          <button class="btn sm" type="button" id="playerClose" aria-label="Close player">✕</button>
+        </div>
+      </div>
+      <div class="player-body">
+      <aside class="playlist" aria-label="Playlist">
+        <div class="pl-head">
+          <span class="pl-title">Playlist</span>
+          <span class="pl-nav">
+            <button class="btn sm" type="button" id="clipPrev" aria-label="Previous example">‹ Prev</button>
+            <button class="btn sm" type="button" id="clipNext" aria-label="Next example">Next ›</button>
+          </span>
+        </div>
+        <div class="pl-bench" id="plBench" role="group" aria-label="Benchmark"></div>
+        <ol class="pl-list" id="plList"></ol>
+      </aside>
+      <div class="player-main">
+      <div class="screens" id="screens"></div>
+      <div class="controls">
+        <button class="btn sm" type="button" id="pPlay" aria-label="Play">Play</button>
+        <button class="btn sm" type="button" id="pBack" aria-label="Back one frame">◀</button>
+        <button class="btn sm" type="button" id="pFwd" aria-label="Forward one frame">▶</button>
+        <select id="pRate" aria-label="Playback speed">
+          <option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option>
+        </select>
+        <span class="time" id="pTime" aria-live="off">0.00 s</span>
+        <div class="scrub">
+          <div class="marks" id="pMarks"></div>
+          <input type="range" id="pScrub" min="0" max="6" step="0.01" value="0" aria-label="Timeline position (seconds)">
+        </div>
+      </div>
+      <ul class="events" id="pEvents" aria-label="Key moments"></ul>
+      <div class="sr-only" aria-live="polite" id="pLive"></div>
+      <div id="pOutcome"></div>
+      <p class="fine" id="pNote"></p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img class="bm" src="assets/logo/mark-nav.png" alt="" width="60" height="25">LoopDrive</a>
+      <p>Compact end-to-end autonomous driving with selectively looped Transformers.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <!--@public--><a href="#demo">Video</a><!--@end-->
+      <!--@public--><a href="#method">Method</a><!--@end-->
+      <a href="#results">Results</a>
+      <a href="#examples">Examples</a>
+      <a href="#top" class="foot-top">Back to top <span aria-hidden="true">↑</span></a>
+    </nav>
+  </div>
+  <div class="wrap foot-fine">
+    <p class="small muted">Data: NAVSIM-v1/v2 (OpenScene, built on nuPlan); HUGSIM closed-loop scenes reconstructed from nuScenes, the Waymo Open Dataset, PandaSet and KITTI-360. Baseline: DrivoR (released checkpoints). The clips on this page are short excerpts shown for research illustration only; each dataset remains under its own terms (nuScenes / nuPlan: Motional non-commercial terms; KITTI-360: CC BY-NC-SA 3.0; PandaSet: CC BY 4.0).</p>
+    <p class="small muted">This project page was made using the Waymo Open Dataset, provided by Waymo LLC under the Waymo Dataset License Agreement for Non-Commercial Use, available at waymo.com/open/terms, and your access and use of such work are governed by the terms and conditions therein.</p>
+    <div id="citeBlock" hidden>
+      <h3>Citation</h3>
+      <pre class="bib" id="bibtex"></pre>
+    </div>
+  </div>
+</footer>
+
+<div id="soundtrackSlot"></div>
+<script src="assets/config.js"></script>
+<!--@public--><script src="assets/authors.js"></script><!--@end-->
+<script src="assets/cases_demo.js"></script>
+<script src="assets/cases_more.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/results_supp.js"></script>
+<script src="assets/band.js"></script>
+<script src="assets/look.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.310 --> 00:04.984
+Hi. This is LoopDrive, our compact end-to-end driving planner.
+
+00:05.430 --> 00:09.619
+A planner sees the scene, proposes paths, then scores them.
+
+00:09.980 --> 00:14.487
+DrivoR uses twenty Transformer blocks, each with its own weights.
+
+00:15.360 --> 00:21.742
+LoopDrive shares weights in two places. In perception, five blocks make ten passes.
+
+00:22.130 --> 00:27.798
+One trajectory block runs eight times. The four scoring blocks keep their own weights.
+
+00:30.150 --> 00:37.110
+We start with perception. On ImageNet, the encoder learns from a frozen DINOv2 teacher.
+
+00:38.480 --> 00:44.499
+For driving, we adapt the encoder with LoRA. The decoder and scorer start from scratch.
+
+00:45.930 --> 00:52.093
+LoopDrive beats DrivoR across three benchmarks, with roughly half the parameters and less compute.
