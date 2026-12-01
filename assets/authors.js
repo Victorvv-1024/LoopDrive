@@ -14,13 +14,16 @@ window.LOOPDRIVE_AUTHORS = {
     { name: "Hangning Zhou",   affiliations: [6] },
     { name: "Hao Zhao",        affiliations: [7], url: "https://sites.google.com/view/fromandto" }
   ],
+  // scale: optical size relative to the common logo height (wide or heavy marks are set smaller).
   affiliations: [
-    { name: "The Hong Kong Polytechnic University",  logo: "assets/affil/polyu.svg" },
+    { name: "The Hong Kong Polytechnic University",  logo: "assets/affil/polyu.svg",    scale: 0.85 },
     { name: "Shanghai Jiao Tong University",         logo: "assets/affil/sjtu.png" },
-    { name: "Tongji University",                     logo: "assets/affil/tongji.png" },
+    { name: "Tongji University",                     logo: "assets/affil/tongji.png",   scale: 1.05 },
     { name: "Communication University of China",     logo: "assets/affil/cuc.svg" },
     { name: "Beijing Institute of Technology",       logo: "assets/affil/bit.png" },
-    { name: "Afari Intelligent Drive",               logo: "assets/affil/afari.png" },
+    { name: "Afari Intelligent Drive",               logo: "assets/affil/afari.png",    scale: 0.8 },
     { name: "Tsinghua University",                   logo: "assets/affil/tsinghua.svg" }
-  ]
+  ],
+  // Order of the logo strip (1-based indices into affiliations[]); the numbering above is unchanged.
+  logoOrder: [1, 7, 2, 3, 4, 5, 6]
 };

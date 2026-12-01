@@ -571,17 +571,27 @@ html.ident-ready .ident-still { visibility: hidden; }
 .affils sup { margin: 0 3px 0 0; }
 /* Institution logos: a light strip under the hero; each logo sits on a white tile so colour marks read in both themes. */
 .affil-strip { background: var(--bg-2, var(--bg)); border-bottom: 1px solid var(--line); padding: 18px 0; }
-.affil-logos { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 8px; }
-.affil-logos li { display: flex; align-items: center; justify-content: center; height: 62px; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-.affil-logos img { display: block; height: 34px; width: auto; max-width: 150px; object-fit: contain; }
-.affil-logos img.emblem { height: 48px; }   /* round seals with no wordmark read small at wordmark height */
+/* One row on desktop (the strip may run a little wider than the text column); below that a balanced grid:
+   4 + 3 on tablets, 2 + 3 + 2 on phones. --s is a per-logo optical scale from authors.js. */
+.affil-logos { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 12px; }
+.affil-logos.wrap { max-width: 1260px; }
+.affil-logos li { display: flex; align-items: center; justify-content: center; min-width: 0; height: 62px; padding: 0 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.affil-logos img { display: block; height: calc(34px * var(--s, 1)); width: auto; max-width: 100%; object-fit: contain; }
+.affil-logos img.emblem { height: calc(48px * var(--s, 1)); }   /* round seals with no wordmark read small at wordmark height */
+@media (max-width: 1219px) {
+  .affil-logos { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .affil-logos.wrap { max-width: 820px; }
+  .affil-logos li { grid-column: span 2; padding: 0 14px; }
+  .affil-logos li:nth-child(5) { grid-column: 2 / span 2; }
+}
 @media (max-width: 720px) {
   .affils { gap: 2px 12px; font-size: .8rem; }
   .affils .affil { white-space: normal; }
-  .affil-logos { gap: 8px; }
-  .affil-logos li { height: 52px; padding: 0 10px; }
-  .affil-logos img { height: 28px; max-width: 130px; }
-  .affil-logos img.emblem { height: 40px; }
+  .affil-logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .affil-logos li, .affil-logos li:nth-child(5) { grid-column: span 3; height: 52px; padding: 0 10px; }
+  .affil-logos li:nth-child(3), .affil-logos li:nth-child(4), .affil-logos li:nth-child(5) { grid-column: span 2; padding: 0 8px; }
+  .affil-logos img { height: calc(28px * var(--s, 1)); }
+  .affil-logos img.emblem { height: calc(40px * var(--s, 1)); }
 }
 .hero .lead { max-width: 620px; margin: 8px auto 28px; font-size: 1.08rem; color: var(--night-ink-2); }
 .hero .btn-row { justify-content: center; }

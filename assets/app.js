@@ -64,10 +64,13 @@
       }
       var logos = $("#affilLogos");
       if (logos && insts.some(function (x) { return x.logo; })) {
-        insts.forEach(function (inst) {
-          if (!inst.logo) return;
+        var order = (AU.logoOrder || insts.map(function (_, i) { return i + 1; })).map(function (k) { return insts[k - 1]; });
+        order.forEach(function (inst) {
+          if (!inst || !inst.logo) return;
           var li = el("li");
-          li.appendChild(el("img", { src: inst.logo, alt: inst.name, title: inst.name, decoding: "async", class: inst.emblem ? "emblem" : "" }));
+          var img = el("img", { src: inst.logo, alt: inst.name, title: inst.name, decoding: "async", class: inst.emblem ? "emblem" : "" });
+          if (inst.scale) img.style.setProperty("--s", inst.scale);
+          li.appendChild(img);
           logos.appendChild(li);
         });
         $("#affilStrip").hidden = false;
