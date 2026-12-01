@@ -11,7 +11,6 @@ window.LOOPDRIVE_CONFIG = {
     video: null           // downloadable demo file, once approved
   },
   bibtex: null,           // string, shown in the Citation block when set
-  // Standalone soundtrack (MP3). Disabled until the authors confirm the licence
-  // and strip the provider metadata from the exported file.
-  soundtrack: null        // e.g. { src: "media/soundtrack.mp3", title: "Quiet Motion" }
+  // Standalone soundtrack (MP3, provider metadata stripped from the exported file).
+  soundtrack: { src: "media/soundtrack.mp3", title: "Faded Piano Memory" }
 };
