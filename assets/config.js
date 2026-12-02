@@ -6,7 +6,7 @@ window.LOOPDRIVE_CONFIG = {
   links: {
     paper: null,          // e.g. the arXiv abstract page
     pdf: null,
-    code: null,
+    code: "https://github.com/AFARI-Research/LoopDrive",
     weights: null,
     video: null           // downloadable demo file, once approved
   },

@@ -48,7 +48,15 @@
         var span = el("span", { class: "author" });
         span.appendChild(a.url ? el("a", { href: a.url, rel: "noopener", text: a.name }) : document.createTextNode(a.name));
         var idx = [].concat(a.affiliations || a.affiliation || []);
-        if (multi && idx.length) span.appendChild(el("sup", { text: idx.join(",") }));
+        var nums = multi ? idx : [], marks = a.marks || [];
+        if (nums.length || marks.length) {
+          var sup = el("sup", { text: nums.join(",") });
+          marks.forEach(function (m, j) {
+            if (nums.length || j) sup.appendChild(document.createTextNode(","));
+            sup.appendChild(el("span", { class: "mark", text: m }));
+          });
+          span.appendChild(sup);
+        }
         ap.appendChild(span);
         if (i < people.length - 1) ap.appendChild(document.createTextNode(", "));
       });
@@ -61,6 +69,29 @@
           fp.appendChild(s);
         });
         fp.hidden = false;
+      }
+      var notes = AU.notes || [], contacts = AU.contacts || [];
+      if (notes.length || contacts.length) {
+        var np = el("p", { class: "author-notes" });
+        notes.forEach(function (n) {
+          var s = el("span", { class: "note" });
+          s.appendChild(el("sup", { text: n.mark }));
+          s.appendChild(document.createTextNode(n.text));
+          np.appendChild(s);
+        });
+        if (contacts.length) {
+          var c = el("span", { class: "note contact" });
+          c.appendChild(document.createTextNode("Contact: "));
+          contacts.forEach(function (p, i) {
+            if (i) c.appendChild(document.createTextNode(", "));
+            c.appendChild(document.createTextNode(p.name + " ("));
+            c.appendChild(el("a", { href: "mailto:" + p.email, text: p.email }));
+            c.appendChild(document.createTextNode(")"));
+          });
+          np.appendChild(c);
+        }
+        var anchor = $("#affils") || ap;
+        anchor.parentNode.insertBefore(np, anchor.nextSibling);
       }
       var logos = $("#affilLogos");
       if (logos && insts.some(function (x) { return x.logo; })) {

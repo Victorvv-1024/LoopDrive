@@ -569,6 +569,13 @@ html.ident-ready .ident-still { visibility: hidden; }
 .affils { max-width: 880px; margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; font-size: .86rem; line-height: 1.5; color: var(--night-ink-2); }
 .affils .affil { white-space: nowrap; }
 .affils sup { margin: 0 3px 0 0; }
+.author-notes { max-width: 880px; margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; font-size: .8rem; line-height: 1.5; color: var(--night-ink-3); }
+.authors sup .mark { font-family: var(--sans); font-size: 1.15em; }
+.author-notes .note { white-space: nowrap; }
+.author-notes .contact { white-space: normal; }
+.author-notes sup { font: 500 .95em var(--sans); color: var(--loop-2); margin-right: 3px; vertical-align: .4em; line-height: 0; }
+.author-notes a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(169, 185, 214, .35); }
+.author-notes a:hover { border-bottom-color: var(--night-ink); }
 /* Institution logos: a light strip under the hero; each logo sits on a white tile so colour marks read in both themes. */
 .affil-strip { background: var(--bg-2, var(--bg)); border-bottom: 1px solid var(--line); padding: 18px 0; }
 /* One row on desktop (the strip may run a little wider than the text column); below that a balanced grid:
